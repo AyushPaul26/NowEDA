@@ -68,6 +68,10 @@ def infer_frequency(dt_series):
         return "hourly"
     elif most_common_diff == pd.Timedelta(minutes=1):
         return "minutely"
+    elif most_common_diff > pd.Timedelta(days=1) and most_common_diff % pd.Timedelta(days=1):
+        # Timedelta.days truncates the sub-day remainder.
+        hours = most_common_diff / pd.Timedelta(hours=1)
+        return f"{hours:g} hours"
     elif most_common_diff.days >= 28 and most_common_diff.days <= 31:
         return "monthly"
     elif most_common_diff.days >= 7 and most_common_diff.days <= 7:
